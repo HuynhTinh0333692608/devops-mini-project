@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Quản Lý Công Việc</title>
+</head>
+<body>
+    <h1>Thông tin cá nhân</h1>
+    <div id="student-info">Đang tải dữ liệu...</div>
+
+    <h2>Thêm công việc cần làm</h2>
+    <form id="addForm">
+        <input type="text" id="title" placeholder="Nhập công việc..." required>
+        <button type="submit">Lưu lại</button>
+    </form>
+
+    <h2>Danh sách công việc</h2>
+    <ul id="task-list"></ul>
+
+    <script>
+        const API = 'http://localhost:5000';
+
+        // Gọi API hiển thị thông tin sinh viên
+        fetch(`${API}/about`).then(r => r.json()).then(d => {
+            document.getElementById('student-info').innerHTML = `<p>Họ tên: ${d.ho_ten}</p><p>MSSV: ${d.mssv}</p><p>Lớp: ${d.lop}</p>`;
+        });
+
+        // Gọi API hiển thị danh sách công việc
+        const loadTasks = () => {
+            fetch(`${API}/api/tasks`).then(r => r.json()).then(d => {
+                document.getElementById('task-list').innerHTML = d.map(i => `<li>${i.title}</li>`).join('');
+            });
+        };
+        loadTasks();
+
+        // Gửi API thêm công việc mới
+        document.getElementById('addForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const title = document.getElementById('title').value;
+            fetch(`${API}/api/tasks`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ title })
+            }).then(() => { loadTasks(); document.getElementById('title').value = ''; });
+        });
+    </script>
+</body>
+</html>
