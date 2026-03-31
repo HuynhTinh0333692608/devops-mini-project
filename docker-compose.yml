@@ -15,6 +15,6 @@ services:
   frontend:
     build: ./frontend
     ports:
-      - "80:80"
+      - "8080:80"  # <--- CHỈ SỬA DÒNG NÀY NHÉ!
     depends_on:
       - backend
